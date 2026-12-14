@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e0b0c" />
+  <meta name="description" content="A World of Her Own — An interactive digital experience dedicated to Tazeen Momin, created by Sirajuddin." />
+  <title>Tazeen Momin — A World of Her Own</title>
+
+  <!-- Editorial Typography Pairing (gracefully falls back to system serif/sans offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Syne:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-curtain-locked">
+  <!-- Subtle Desktop Custom Cursor (automatically hidden on touch devices) -->
+  <div id="custom-cursor" class="custom-cursor" aria-hidden="true">
+    <span class="custom-cursor__dot"></span>
+    <span id="cursor-label" class="custom-cursor__label"></span>
+  </div>
+
+  <!-- Top Hairline Reading Progress -->
+  <div class="progress-rail" aria-hidden="true">
+    <div id="scroll-progress" class="progress-rail__fill"></div>
+  </div>
+
+  <!-- =========================================================
+       OPENING CINEMATIC CURTAIN
+  ========================================================= -->
+  <section id="opening-curtain" class="curtain" aria-label="Opening Screen">
+    <div class="curtain__ambient" aria-hidden="true">
+      <span class="curtain__orb curtain__orb--one"></span>
+      <span class="curtain__orb curtain__orb--two"></span>
+      <span class="curtain__grain"></span>
+    </div>
+
+    <div class="curtain__inner">
+      <p id="opening-prelude" class="curtain__prelude">
+        Some people are simply impossible to put into ordinary words.
+      </p>
+
+      <h1 id="opening-name" class="curtain__name" aria-label="Tazeen Momin">
+        TAZEEN MOMIN
+      </h1>
+
+      <p id="opening-subtitle" class="curtain__subtitle">
+        A little world. A lot of thoughts. And quite a few things left unsaid.
+      </p>
+
+      <button id="enter-world-btn" class="enter-btn" type="button" data-cursor="ENTER">
+        <span class="enter-btn__ring" aria-hidden="true"></span>
+        <span class="enter-btn__text">Step Inside</span>
+        <span class="enter-btn__arrow" aria-hidden="true">&rarr;</span>
+      </button>
+
+      <p class="curtain__credit">Crafted with quiet intention by Sirajuddin</p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ORIGINAL FLOATING CHAPTER COMPASS & DRAWER
+  ========================================================= -->
+  <nav class="compass" aria-label="Chapter Navigation">
+    <div id="chapter-pill" class="compass__pill">
+      <span id="chapter-pill-code" class="compass__code">01</span>
+      <span class="compass__divider" aria-hidden="true"></span>
+      <span id="chapter-pill-title" class="compass__title">Presence</span>
+      <button
+        id="open-index-btn"
+        class="compass__toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="chapter-drawer"
+        aria-label="Open Chapter Index"
+        data-cursor="INDEX"
+      >
+        <span>Chapters</span>
+        <span class="compass__dots" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </nav>
+
+  <aside id="chapter-drawer" class="chapter-drawer" aria-hidden="true" aria-label="Chapter Index">
+    <div class="chapter-drawer__backdrop" data-close-drawer></div>
+    <div class="chapter-drawer__panel" role="dialog" aria-modal="true" aria-label="Story Chapters">
+      <div class="chapter-drawer__head">
+        <span class="eyebrow">A World of Her Own</span>
+        <button id="close-index-btn" class="icon-btn" type="button" aria-label="Close Chapter Index">
+          &times;
+        </button>
+      </div>
+
+      <ol class="chapter-drawer__list">
+        <li>
+          <a href="#chapter-presence" class="chapter-link" data-chapter="01" data-title="Presence">
+            <span class="chapter-link__num">01</span>
+            <span class="chapter-link__meta">
+              <strong>Presence</strong>
+              <small>The first impression</small>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a href="#chapter-gallery" class="chapter-link" data-chapter="02" data-title="Her Little World">
+            <span class="chapter-link__num">02</span>
+            <span class="chapter-link__meta">
+              <strong>Her Little World</strong>
+              <small>Fifteen curated frames</small>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a href="#chapter-anthology" class="chapter-link" data-chapter="03" data-title="Little Things">
+            <span class="chapter-link__num">03</span>
+            <span class="chapter-link__meta">
+              <strong>Little Things About You</strong>
+              <small>Fourteen moods &amp; notes</small>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a href="#chapter-generator" class="chapter-link" data-chapter="04" data-title="The Vault">
+            <span class="chapter-link__num">04</span>
+            <span class="chapter-link__meta">
+              <strong>The Special Message Generator</strong>
+              <small>110+ unscripted thoughts</small>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a href="#chapter-letter" class="chapter-link" data-chapter="05" data-title="The Letter">
+            <span class="chapter-link__num">05</span>
+            <span class="chapter-link__meta">
+              <strong>A Letter For You</strong>
+              <small>Sealed until you open it</small>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a href="#chapter-surprises" class="chapter-link" data-chapter="06" data-title="Surprises">
+            <span class="chapter-link__num">06</span>
+            <span class="chapter-link__meta">
+              <strong>Unscripted Surprises</strong>
+              <small>Curiosity rewarded</small>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a href="#chapter-closing" class="chapter-link" data-chapter="07" data-title="Always">
+            <span class="chapter-link__num">07</span>
+            <span class="chapter-link__meta">
+              <strong>The Final Frame</strong>
+              <small>— Sirajuddin</small>
+            </span>
+          </a>
+        </li>
+      </ol>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       MAIN STORYTELLING CANVAS
+  ========================================================= -->
+  <main id="main-experience">
+    <!-- CHAPTER 01: PRESENCE (HERO + SURPRISE A) -->
+    <section
+      id="chapter-presence"
+      class="chapter chapter--dark hero-section"
+      data-chapter-num="01"
+      data-chapter-name="Presence"
+    >
+      <div class="container hero-grid">
+        <div class="hero-copy reveal-on-scroll">
+          <p class="eyebrow">Edition No. 01 · Exclusively for</p>
+          <h2 class="hero-display">
+            <span>Tazeen</span>
+            <span class="hero-display__italic">Momin</span>
+          </h2>
+          <p class="hero-lead">
+            Not a template, not an occasion, not a borrowed line. Just a thoughtfully built corner of the internet meant to do one simple thing: make you smile without warning.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#chapter-gallery" class="btn btn--gold" data-cursor="EXPLORE">
+              Explore Her World
+            </a>
+            <!-- SURPRISE A: THE HIDDEN MARGIN NOTE -->
+            <button
+              id="surprise-a-trigger"
+              class="margin-trigger"
+              type="button"
+              data-cursor="PSST"
+              aria-expanded="false"
+              aria-controls="surprise-a-panel"
+            >
+              <span class="margin-trigger__dot" aria-hidden="true"></span>
+              <span>Psst — folded margin note</span>
+            </button>
+          </div>
+
+          <div id="surprise-a-panel" class="hidden-note" hidden>
+            <div class="hidden-note__head">
+              <span class="eyebrow">Surprise A · Caught You Being Curious</span>
+              <button id="surprise-a-close" class="icon-btn icon-btn--sm" type="button" aria-label="Close hidden note">
+                &times;
+              </button>
+            </div>
+            <p id="surprise-a-text" class="hidden-note__text"></p>
+            <button id="surprise-a-next" class="text-link" type="button">
+              Read another margin note &rarr;
+            </button>
+          </div>
+        </div>
+
+        <div id="photo-stage-hero" class="hero-frame-wrap reveal-on-scroll">
+          <!-- Photo 01 injected dynamically by script.js -->
+        </div>
+      </div>
+
+      <div class="hero-marquee" aria-hidden="true">
+        <div class="hero-marquee__track">
+          <span>TAZEEN MOMIN</span><span>&middot;</span>
+          <span>A WORLD OF HER OWN</span><span>&middot;</span>
+          <span>UNAPOLOGETICALLY CHARMING</span><span>&middot;</span>
+          <span>TAZEEN MOMIN</span><span>&middot;</span>
+          <span>A WORLD OF HER OWN</span><span>&middot;</span>
+          <span>UNAPOLOGETICALLY CHARMING</span><span>&middot;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 02: HER LITTLE WORLD (THE PHOTOGRAPH EXPERIENCE) -->
+    <section
+      id="chapter-gallery"
+      class="chapter chapter--ivory gallery-section"
+      data-chapter-num="02"
+      data-chapter-name="Her Little World"
+    >
+      <div class="container">
+        <header class="section-head section-head--asymmetric reveal-on-scroll">
+          <div>
+            <p class="eyebrow eyebrow--dark">Chapter 02 · Visual Anthology</p>
+            <h2 id="title-gallery" class="editorial-h2">Her Little World</h2>
+          </div>
+          <p class="section-intro">
+            Fifteen frames, arranged the way real admiration works — never in uniform boxes, always worth a closer look. Tap any photograph to view it full-screen.
+          </p>
+        </header>
+
+        <!-- Composition 1: Asymmetric Diptych (Photos 02 & 03) -->
+        <div class="gallery-block">
+          <div class="gallery-block__label">I · Asymmetric Diptych</div>
+          <div id="photo-diptych" class="diptych-grid"></div>
+        </div>
+
+        <!-- Composition 2: Cinematic Spotlight Slideshow (Photos 04, 05 & 06) -->
+        <div class="gallery-block reveal-on-scroll">
+          <div class="gallery-block__header">
+            <span class="gallery-block__label">II · Cinematic Spotlight</span>
+            <div class="slideshow-controls">
+              <span id="slideshow-counter" class="slideshow-counter">04 / 06</span>
+              <button id="slideshow-prev" class="circle-btn" type="button" aria-label="Previous spotlight photo">
+                &larr;
+              </button>
+              <button id="slideshow-next" class="circle-btn" type="button" aria-label="Next spotlight photo">
+                &rarr;
+              </button>
+            </div>
+          </div>
+
+          <div class="slideshow-stage" id="slideshow-stage">
+            <div id="slideshow-track" class="slideshow-track"></div>
+          </div>
+
+          <div class="slideshow-footer">
+            <p id="slideshow-caption" class="slideshow-caption"></p>
+            <div id="slideshow-dots" class="slideshow-dots" role="tablist" aria-label="Spotlight frames"></div>
+          </div>
+        </div>
+
+        <!-- Composition 3: Archival Polaroid Table (Photos 07, 08, 09 & 10) -->
+        <div class="gallery-block reveal-on-scroll">
+          <div class="gallery-block__label">III · Instant Prints</div>
+          <div id="photo-polaroids" class="polaroid-grid"></div>
+        </div>
+
+        <!-- Composition 4: Staggered Editorial Masonry (Photos 11, 12, 13 & 14) -->
+        <div class="gallery-block reveal-on-scroll">
+          <div class="gallery-block__label">IV · Unhurried Studies</div>
+          <div id="photo-masonry" class="masonry-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 03: LITTLE THINGS ABOUT YOU (14 CATEGORIES) -->
+    <section
+      id="chapter-anthology"
+      class="chapter chapter--velvet anthology-section"
+      data-chapter-num="03"
+      data-chapter-name="Little Things"
+    >
+      <div class="container">
+        <header class="section-head reveal-on-scroll">
+          <p class="eyebrow">Chapter 03 · Fourteen Moods</p>
+          <h2 id="title-anthology" class="display-serif-h2">Little Things About You</h2>
+          <p class="section-intro section-intro--light">
+            Pick a mood. Some are gentle, some are shamelessly flirtatious, and a few are here purely to test how quickly you blush.
+          </p>
+        </header>
+
+        <div id="category-pills" class="category-shelf" role="tablist" aria-label="Message Categories"></div>
+
+        <div id="anthology-stage" class="anthology-stage" role="tabpanel">
+          <div class="anthology-stage__meta">
+            <h3 id="anthology-category-title" class="anthology-stage__title"></h3>
+            <span id="anthology-category-count" class="anthology-stage__count"></span>
+          </div>
+          <div id="anthology-cards" class="anthology-cards"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 04: THE SPECIAL MESSAGE GENERATOR -->
+    <section
+      id="chapter-generator"
+      class="chapter chapter--dark generator-section"
+      data-chapter-num="04"
+      data-chapter-name="The Vault"
+    >
+      <div class="container generator-layout">
+        <div class="generator-sidebar reveal-on-scroll">
+          <p class="eyebrow">Chapter 04 · Interactive Vault</p>
+          <h2 id="title-generator" class="editorial-h2 editorial-h2--light">
+            A Thought, On Demand
+          </h2>
+          <p class="section-intro section-intro--light">
+            Over a hundred original lines — from bold teasing to quiet appreciation — shuffled cleanly so no two moments repeat back-to-back.
+          </p>
+
+          <div class="generator-controls">
+            <label for="gen-category-select" class="field-label">Choose a mood or leave it to fate</label>
+            <select id="gen-category-select" class="select-input">
+              <option value="all">All Categories — Completely Random</option>
+            </select>
+
+            <div class="generator-buttons">
+              <button id="gen-btn" class="btn btn--gold" type="button" data-cursor="REVEAL">
+                Draw a Message
+              </button>
+              <button id="gen-surprise-btn" class="btn btn--outline" type="button" data-cursor="SURPRISE">
+                Surprise Me
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="generator-stage reveal-on-scroll">
+          <article id="gen-card" class="oracle-card" aria-live="polite">
+            <div class="oracle-card__top">
+              <span id="gen-category-tag" class="oracle-card__tag">Completely Random</span>
+              <span id="gen-counter" class="oracle-card__counter">#001</span>
+            </div>
+
+            <blockquote id="gen-text" class="oracle-card__quote">
+              Tap either button whenever you want a compliment, a dare, or a reminder of how effortless your charm really is.
+            </blockquote>
+
+            <div class="oracle-card__bottom">
+              <button id="gen-fav-btn" class="fav-btn" type="button" aria-pressed="false">
+                <span class="fav-btn__icon" aria-hidden="true">&#10022;</span>
+                <span class="fav-btn__label">Keep this one</span>
+                <span id="gen-fav-count" class="fav-btn__count">0</span>
+              </button>
+              <span class="oracle-card__hint">No repeats until the deck clears</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 05: A LETTER FOR YOU -->
+    <section
+      id="chapter-letter"
+      class="chapter chapter--ivory letter-section"
+      data-chapter-num="05"
+      data-chapter-name="The Letter"
+    >
+      <div class="container letter-wrapper">
+        <header class="section-head section-head--center reveal-on-scroll">
+          <p class="eyebrow eyebrow--dark">Chapter 05 · Written Slowly</p>
+          <h2 id="title-letter" class="editorial-h2">A Letter For You</h2>
+          <p class="section-intro">
+            Some things deserve more room than a passing remark. Tap the seal whenever you are ready.
+          </p>
+        </header>
+
+        <!-- Interactive Sealed Envelope -->
+        <div id="letter-envelope" class="envelope-stage reveal-on-scroll">
+          <button
+            id="open-letter-btn"
+            class="envelope"
+            type="button"
+            aria-expanded="false"
+            aria-controls="letter-paper"
+            data-cursor="UNSEAL"
+          >
+            <span class="envelope__back"></span>
+            <span class="envelope__sheet" aria-hidden="true">
+              <span>For Tazeen Momin</span>
+            </span>
+            <span class="envelope__flap"></span>
+            <span class="envelope__front">
+              <span class="envelope__to">TO: TAZEEN MOMIN</span>
+              <span class="envelope__from">FROM: SIRAJUDDIN</span>
+            </span>
+            <span class="envelope__seal" aria-hidden="true">TM</span>
+          </button>
+          <p class="envelope__prompt">Click or tap the wax seal to open</p>
+        </div>
+
+        <!-- Revealed Letter Paper -->
+        <article id="letter-paper" class="letter-paper" hidden aria-live="polite">
+          <div class="letter-paper__toolbar">
+            <span class="eyebrow eyebrow--dark">Personal Note</span>
+            <div class="letter-paper__actions">
+              <button id="letter-reveal-all" class="text-link text-link--dark" type="button">
+                Reveal full letter
+              </button>
+              <button id="letter-replay" class="text-link text-link--dark" type="button">
+                Replay
+              </button>
+            </div>
+          </div>
+
+          <h3 id="letter-salutation" class="letter-paper__salutation"></h3>
+          <div id="letter-body" class="letter-paper__body"></div>
+          <p id="letter-signoff" class="letter-paper__signoff"></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHAPTER 06: UNEXPECTED SURPRISES (B, C, D) -->
+    <section
+      id="chapter-surprises"
+      class="chapter chapter--burgundy surprises-section"
+      data-chapter-num="06"
+      data-chapter-name="Surprises"
+    >
+      <div class="container">
+        <header class="section-head reveal-on-scroll">
+          <p class="eyebrow">Chapter 06 · Curiosities</p>
+          <h2 id="title-surprises" class="display-serif-h2">A Few Things Kept Up My Sleeve</h2>
+          <p class="section-intro section-intro--light">
+            Because a world built for you shouldn't tell you everything on the first scroll.
+          </p>
+        </header>
+
+        <div class="surprises-grid">
+          <!-- SURPRISE B: CINEMATIC REVEAL -->
+          <article class="surprise-card reveal-on-scroll">
+            <span class="surprise-card__code">Surprise B · Theater Mode</span>
+            <h3 class="surprise-card__title">Dim the Lights</h3>
+            <p class="surprise-card__desc">
+              A quiet full-screen moment designed for a sentence that deserves the whole room to itself.
+            </p>
+            <button id="surprise-b-btn" class="btn btn--gold" type="button" data-cursor="CURTAIN">
+              Begin Reveal
+            </button>
+          </article>
+
+          <!-- SURPRISE C: ANOTHER ENVELOPE -->
+          <article class="surprise-card surprise-card--pocket reveal-on-scroll">
+            <span class="surprise-card__code">Surprise C · Second Envelope</span>
+            <h3 class="surprise-card__title">The Pocket Note</h3>
+            <p class="surprise-card__desc">
+              Smaller, lighter, and slightly bolder than the main letter. Tap to unfold it.
+            </p>
+
+            <button
+              id="pocket-envelope"
+              class="pocket-env"
+              type="button"
+              aria-expanded="false"
+              aria-controls="pocket-card"
+              data-cursor="OPEN"
+            >
+              <span class="pocket-env__flap"></span>
+              <span class="pocket-env__label">Open only after you've smiled once</span>
+            </button>
+
+            <div id="pocket-card" class="pocket-card" hidden>
+              <p id="pocket-text"></p>
+            </div>
+          </article>
+
+          <!-- SURPRISE D: THE UNEXPECTED COMPLIMENT -->
+          <article class="surprise-card surprise-card--dare reveal-on-scroll">
+            <span class="surprise-card__code">Surprise D · Unfiltered</span>
+            <h3 class="surprise-card__title">The Unexpected Compliment</h3>
+            <p class="surprise-card__desc">
+              Fair warning: pressing this comes with zero subtlety and a very high probability of a grin.
+            </p>
+
+            <div class="dare-wrap">
+              <button id="surprise-d-btn" class="btn btn--outline" type="button" data-cursor="DARE">
+                Test Your Luck
+              </button>
+              <div id="surprise-d-particles" class="particle-burst" aria-hidden="true"></div>
+            </div>
+
+            <p id="surprise-d-output" class="dare-output" aria-live="polite"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 07: CLOSING EXPERIENCE (+ SURPRISE E) -->
+    <section
+      id="chapter-closing"
+      class="chapter chapter--dark closing-section"
+      data-chapter-num="07"
+      data-chapter-name="Always"
+    >
+      <div class="container closing-grid">
+        <div id="photo-final-frame" class="closing-photo reveal-on-scroll">
+          <!-- Photo 15 injected dynamically by script.js -->
+        </div>
+
+        <div class="closing-copy reveal-on-scroll">
+          <p class="eyebrow">Chapter 07 · The Final Page</p>
+          <h2 id="closing-heading" class="closing-display"></h2>
+          <p id="closing-message" class="closing-text"></p>
+          <p id="closing-signature" class="closing-signature"></p>
+
+          <div class="closing-actions">
+            <button id="smile-btn" class="btn btn--gold" type="button" data-cursor="SMILE">
+              Made Me Smile
+            </button>
+            <button id="replay-opening-btn" class="btn btn--outline" type="button">
+              Replay Opening
+            </button>
+          </div>
+          <p id="smile-feedback" class="smile-feedback" aria-live="polite"></p>
+
+          <!-- SURPRISE E: THE SECRET ENDING -->
+          <div class="secret-ending">
+            <button
+              id="surprise-e-trigger"
+              class="secret-dot"
+              type="button"
+              aria-label="Open secret ending"
+              data-cursor="SECRET"
+            >
+              <span class="secret-dot__star" aria-hidden="true">&#10022;</span>
+              <span>One last hidden footnote</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FULL-SCREEN PHOTOGRAPH LIGHTBOX
+  ========================================================= -->
+  <div
+    id="lightbox"
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Photograph Viewer"
+    hidden
+  >
+    <div class="lightbox__backdrop" data-close-lightbox></div>
+    <div class="lightbox__shell">
+      <div class="lightbox__topbar">
+        <div class="lightbox__meta">
+          <span id="lightbox-counter" class="lightbox__counter">01 / 15</span>
+          <span id="lightbox-mood" class="lightbox__mood"></span>
+        </div>
+        <button id="lightbox-close" class="icon-btn" type="button" aria-label="Close photograph viewer">
+          &times;
+        </button>
+      </div>
+
+      <div class="lightbox__stage" id="lightbox-stage">
+        <button id="lightbox-prev" class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous photograph">
+          &larr;
+        </button>
+
+        <div id="lightbox-media" class="lightbox__media"></div>
+
+        <button id="lightbox-next" class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next photograph">
+          &rarr;
+        </button>
+      </div>
+
+      <p id="lightbox-caption" class="lightbox__caption"></p>
+      <p class="lightbox__hint">Swipe left or right &middot; Use arrow keys &middot; Esc to close</p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SURPRISE B: CINEMATIC REVEAL MODAL
+  ========================================================= -->
+  <div
+    id="surprise-b-modal"
+    class="cinema-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Cinematic Reveal"
+    hidden
+  >
+    <button id="surprise-b-close" class="icon-btn cinema-modal__close" type="button" aria-label="Exit theater reveal">
+      &times;
+    </button>
+    <div id="surprise-b-lines" class="cinema-modal__inner"></div>
+  </div>
+
+  <!-- =========================================================
+       SURPRISE E: SECRET ENDING MODAL
+  ========================================================= -->
+  <div
+    id="surprise-e-modal"
+    class="secret-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Secret Ending"
+    hidden
+  >
+    <div class="secret-modal__backdrop" data-close-secret></div>
+    <div class="secret-modal__card">
+      <button id="surprise-e-close" class="icon-btn icon-btn--sm secret-modal__close" type="button" aria-label="Close secret note">
+        &times;
+      </button>
+      <span class="eyebrow">Surprise E · Secret Ending</span>
+      <h3 id="surprise-e-title" class="secret-modal__title"></h3>
+      <p id="surprise-e-body" class="secret-modal__body"></p>
+      <span class="secret-modal__sig">— Sirajuddin</span>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
