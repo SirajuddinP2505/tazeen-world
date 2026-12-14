@@ -34,91 +34,91 @@ const SITE_CONFIG = {
   photos: [
     {
       id: 1,
-      src: "D:/Momin Page/images/1.jpg",
+      src: " ./images/1.jpg",
       mood: "Lead Frame",
       caption: "Some entrances do not ask for attention. They simply own the room."
     },
     {
       id: 2,
-      src: "D:/Momin Page/images/16.jpg",
+      src: " ./images/16.jpg",
       mood: "Admiring",
       caption: "Effortless grace, zero rehearsal required."
     },
     {
       id: 3,
-      src: "D:/Momin Page/images/4.jpg",
+      src: " ./images/4.jpg",
       mood: "Teasing",
       caption: "If looking this good was unintentional, I refuse to believe you."
     },
     {
       id: 4,
-      src: "D:/Momin Page/images/2.jpg",
+      src: " ./images/2.jpg",
       mood: "Romantic",
       caption: "The kind of warmth that makes every ordinary hour feel slower."
     },
     {
       id: 5,
-      src: "D:/Momin Page/images/12.jpg",
+      src: " ./images/12.jpg",
       mood: "Witty",
       caption: "A reminder that calm confidence is still the loudest thing in any room."
     },
     {
       id: 6,
-      src: "D:/Momin Page/images/21.jpg",
+      src: " ./images/21.jpg",
       mood: "Heartfelt",
       caption: "Every detail here feels quietly, unmistakably you."
     },
     {
       id: 7,
-      src: "D:/Momin Page/images/18.jpg",
+      src: " ./images/18.jpg",
       mood: "Cute",
       caption: "Officially my favorite distraction."
     },
     {
       id: 8,
-      src: "D:/Momin Page/images/6.jpg",
+      src: " ./images/6.jpg",
       mood: "Playful",
       caption: "At least warn people before smiling like that."
     },
     {
       id: 9,
-      src: "D:/Momin Page/images/17.jpg",
+      src: " ./images/17.jpg",
       mood: "Thoughtful",
       caption: "There is a rare softness in the way you carry your strength."
     },
     {
       id: 10,
-      src: "D:/Momin Page/images/20.jpg",
+      src: " ./images/20.jpg",
       mood: "Teasing",
       caption: "Fairly sure cameras secretly cooperate more when it is you."
     },
     {
       id: 11,
-      src: "D:/Momin Page/images/15.jpg",
+      src: " ./images/15.jpg",
       mood: "Admiring",
       caption: "Poise that needs no explanation and certainly no filter."
     },
     {
       id: 12,
-      src: "D:/Momin Page/images/10.jpg",
+      src: " ./images/10.jpg",
       mood: "Romantic",
       caption: "Proof that beauty is as much about energy as it is about expression."
     },
     {
       id: 13,
-      src: "D:/Momin Page/images/19.jpg",
+      src: " ./images/19.jpg",
       mood: "Witty",
       caption: "I tried finding a flaw for balance. Investigation still ongoing."
     },
     {
       id: 14,
-      src: "D:/Momin Page/images/8.jpg",
+      src: " ./images/8.jpg",
       mood: "Heartfelt",
       caption: "Simply being yourself has always been more than enough."
     },
     {
       id: 15,
-      src: "D:/Momin Page/images/17.jpg",
+      src: " ./images/17.jpg",
       mood: "The Final Frame",
       caption: "One last frame, because a world built for you deserved a proper ending."
     }
