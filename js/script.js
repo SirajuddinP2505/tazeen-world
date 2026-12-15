@@ -501,7 +501,7 @@ const SITE_CONFIG = {
    BACKGROUND MUSIC PLAYER
 -------------------------------------------------------------------------- */
 function initMusicPlayer() {
-  const audio = new Audio("./audio/background.mp3");
+  const audio = new Audio("./audio/background.MP3");
   audio.loop = true;
   audio.preload = "auto";
 
