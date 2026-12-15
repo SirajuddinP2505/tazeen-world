@@ -497,10 +497,83 @@ const SITE_CONFIG = {
     return figure;
   }
 
+/* --------------------------------------------------------------------------
+   BACKGROUND MUSIC PLAYER
+-------------------------------------------------------------------------- */
+function initMusicPlayer() {
+  const audio = new Audio("./audio/background.mp3");
+  audio.loop = true;
+  audio.preload = "auto";
+
+  const musicButton = document.createElement("button");
+  musicButton.id = "floating-music-control";
+  musicButton.type = "button";
+  musicButton.textContent = "♫";
+  musicButton.title = "Play music";
+  musicButton.setAttribute("aria-label", "Play music");
+
+  Object.assign(musicButton.style, {
+    position: "fixed",
+    right: "22px",
+    bottom: "22px",
+    width: "46px",
+    height: "46px",
+    borderRadius: "50%",
+    border: "1px solid rgba(255,255,255,0.35)",
+    background: "rgba(25, 25, 25, 0.85)",
+    color: "#ffffff",
+    fontSize: "23px",
+    cursor: "pointer",
+    zIndex: "9999",
+    display: "none",
+    alignItems: "center",
+    justifyContent: "center",
+    boxShadow: "0 4px 18px rgba(0,0,0,0.2)",
+    backdropFilter: "blur(10px)"
+  });
+
+  document.body.appendChild(musicButton);
+
+  function updateButton() {
+    musicButton.textContent = audio.paused ? "♫" : "Ⅱ";
+    musicButton.title = audio.paused ? "Play music" : "Pause music";
+    musicButton.setAttribute(
+      "aria-label",
+      audio.paused ? "Play music" : "Pause music"
+    );
+  }
+
+  musicButton.addEventListener("click", async () => {
+    if (audio.paused) {
+      try {
+        await audio.play();
+      } catch (error) {
+        console.error("Music could not be played:", error);
+      }
+    } else {
+      audio.pause();
+    }
+
+    updateButton();
+  });
+
+  audio.addEventListener("play", updateButton);
+  audio.addEventListener("pause", updateButton);
+
+  return function startMusic() {
+    musicButton.style.display = "flex";
+
+    audio.play().catch((error) => {
+      console.error("Music could not start:", error);
+      updateButton();
+    });
+  };
+}
+
   /* ------------------------------------------------------------------------
      OPENING CURTAIN
   ------------------------------------------------------------------------ */
-  function initOpeningCurtain() {
+  function initOpeningCurtain(startMusic) {
     const curtain = document.getElementById("opening-curtain");
     const prelude = document.getElementById("opening-prelude");
     const nameEl = document.getElementById("opening-name");
@@ -531,7 +604,10 @@ const SITE_CONFIG = {
       window.scrollTo({ top: 0, behavior: "auto" });
     }
 
-    enterBtn.addEventListener("click", dismissCurtain);
+    enterBtn.addEventListener("click", () => {
+  dismissCurtain();
+  startMusic();
+});
 
     document.getElementById("replay-opening-btn").addEventListener("click", () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -539,6 +615,7 @@ const SITE_CONFIG = {
       document.body.classList.add("is-curtain-locked");
     });
   }
+
 
   /* ------------------------------------------------------------------------
      SECTION TITLES & CLOSING BINDING
@@ -1182,9 +1259,12 @@ const SITE_CONFIG = {
   /* ------------------------------------------------------------------------
      BOOT
   ------------------------------------------------------------------------ */
-  initOpeningCurtain();
-  initCopyBindings();
-  initGallery();
+ /* --------------------------------------------------------------------------
+   BOOT
+-------------------------------------------------------------------------- */
+  const startMusic = initMusicPlayer();
+  initOpeningCurtain(startMusic);
+  initCopyBindings();  initGallery();
   initLightbox();
   initAnthology();
   initMessageGenerator();
